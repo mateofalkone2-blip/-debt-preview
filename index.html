@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Настройки — превью</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif; background: #F2F2F7; display: flex; justify-content: center; min-height: 100vh; }
+  .phone { width: 100%; max-width: 430px; background: #fff; min-height: 100vh; position: relative; display: flex; flex-direction: column; overflow: hidden; }
+  .topbar { position: sticky; top: 0; z-index: 10; padding: 12px 16px 14px; text-align: center; font-size: 18px; font-weight: 600; color: #000; background: linear-gradient(180deg, #B8C4FF 0%, #DCE2FF 55%, #F6F7FF 100%); }
+  .statusbar { display: flex; justify-content: space-between; align-items: center; font-size: 15px; font-weight: 600; padding: 0 6px 8px; color: #000; }
+  .battery { background: #000; color: #fff; font-size: 12px; font-weight: 700; padding: 1px 5px; border-radius: 5px; }
+  .content { flex: 1; overflow-y: auto; padding-bottom: 120px; }
+  .section-title { font-size: 13px; font-weight: 600; color: #8E8E93; letter-spacing: 0.4px; padding: 20px 18px 10px; text-transform: uppercase; }
+  .row { display: flex; align-items: center; gap: 14px; padding: 18px; background: #fff; cursor: pointer; }
+  .row:active { background: #F5F5F7; }
+  .row svg { width: 24px; height: 24px; flex: 0 0 24px; stroke: #5C6BC0; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .row .label { flex: 1; font-size: 17px; color: #111; }
+  .row .value { font-size: 16px; color: #8E8E93; }
+  .row .chev { width: 16px; height: 16px; stroke: #C7C7CC; stroke-width: 2; }
+  .divider { height: 1px; background: #EFEFF4; margin: 0 18px; }
+  .footer-info { text-align: center; padding: 24px 18px 10px; font-size: 13px; color: #AEAEB2; }
+  .tabwrap { position: fixed; bottom: 12px; left: 0; right: 0; display: flex; justify-content: center; pointer-events: none; }
+  .tabbar { position: relative; width: calc(100% - 32px); max-width: 398px; height: 64px; display: flex; align-items: center; justify-content: space-around; padding: 0 10px; background: rgba(255,255,255,0.82); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border-radius: 32px; box-shadow: 0 8px 24px rgba(0,0,0,0.12), inset 0 0 0 1px rgba(255,255,255,0.7); pointer-events: auto; }
+  .tab { display: flex; align-items: center; justify-content: center; width: 56px; height: 44px; border-radius: 22px; cursor: pointer; }
+  .tab svg { width: 24px; height: 24px; stroke: #111; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .tab.active { background: #E8E8ED; }
+  .tab.active svg { stroke: #1A56DB; }
+  .fab { width: 56px; height: 56px; border-radius: 50%; background: #1A56DB; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 32px; font-weight: 300; box-shadow: 0 6px 18px rgba(26,86,219,0.35); margin-top: -28px; cursor: pointer; }
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="topbar">
+    <div class="statusbar"><span>11:33</span><span>96%</span></div>
+    Настройки
+  </div>
+
+  <div class="content">
+    <div class="section-title">Premium-функции</div>
+
+    <div class="row">
+      <svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+      <span class="label">Вход по паролю</span><span class="value">Выкл.</span>
+      <svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>
+    </div>
+
+    <div class="row">
+      <svg viewBox="0 0 24 24"><path d="M7 18a5 5 0 0 1-.5-9.98A6 6 0 0 1 18 9a4.5 4.5 0 0 1 0 9"/><path d="M12 13v7"/><path d="M9 16l3-3 3 3"/></svg>
+      <span class="label">Резервное копирование</span><span class="value">Выкл.</span>
+      <svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>
+    </div>
+
+    <div class="row">
+      <svg viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg>
+      <span class="label">Оформление</span>
+      <svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>
+    </div>
+
+    <div class="divider"></div>
+    <div class="section-title">Дополнительно</div>
+
+    <div class="row">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+      <span class="label">Аккаунт</span>
+      <svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>
+    </div>
+
+    <div class="row">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.1-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1.1 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34H9a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87V9c.26.61.85 1 1.55 1H21a2 2 0 1 1 0 4h-.09c-.7 0-1.29.39-1.51 1z"/></svg>
+      <span class="label">Другие настройки</span>
+      <svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="row">
+      <svg viewBox="0 0 24 24"><path d="M21 12a8.5 8.5 0 0 1-8.5 8.5c-1.4 0-2.7-.33-3.87-.92L3 21l1.42-4.63A8.5 8.5 0 1 1 21 12z"/><circle cx="9" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="15" cy="12" r="1"/></svg>
+      <span class="label">Написать в поддержку</span>
+    </div>
+
+    <div class="row">
+      <svg viewBox="0 0 24 24"><path d="M3 18h18l-2-9-4 3-3-6-3 6-4-3z"/></svg>
+      <span class="label">Восстановить Premium</span>
+    </div>
+
+    <div class="row">
+      <svg viewBox="0 0 24 24"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1.06 6.2L12 17.3 6.44 20.2 7.5 14 3 9.6l6.2-.9z"/></svg>
+      <span class="label">Оценить приложение</span>
+    </div>
+
+    <div class="row">
+      <svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg>
+      <span class="label">Поделиться приложением</span>
+    </div>
+
+    <div class="footer-info">Создано долгов за всё время: 1</div>
+  </div>
+
+  <div class="tabwrap">
+    <div class="tabbar">
+      <div class="tab"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 12h6"/><path d="M9 8h6"/></svg></div>
+      <div class="tab"><svg viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="12" rx="2"/><path d="M4 10h16"/></svg></div>
+      <div class="fab">+</div>
+      <div class="tab"><svg viewBox="0 0 24 24"><rect x="5" y="12" width="3" height="8" rx="1"/><rect x="10.5" y="8" width="3" height="12" rx="1"/><rect x="16" y="5" width="3" height="15" rx="1"/></svg></div>
+      <div class="tab active"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.1-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1.1 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34H9a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87V9c.26.61.85 1 1.55 1H21a2 2 0 1 1 0 4h-.09c-.7 0-1.29.39-1.51 1z"/></svg></div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
